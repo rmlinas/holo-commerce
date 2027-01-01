@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.lock
+            requirements-dev.lock
+      - name: Install locked development dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install pip==25.0.1
+          .venv/bin/pip install -r requirements-dev.lock
+          .venv/bin/python scripts/check_lock.py --installed
+      - name: Install Chromium
+        run: .venv/bin/playwright install --with-deps chromium
+      - name: Static checks and all tests
+        run: ./holo test
+      - name: Dependency audits
+        run: |
+          .venv/bin/pip-audit -r requirements.lock
+          .venv/bin/pip-audit -r requirements-dev.lock
+      - name: Benchmark smoke
+        run: .venv/bin/python -m scripts.benchmark --requests 10 --products 50
+      - name: Clean one-command launch smoke
+        run: |
+          PORT=8765 ./holo up > /tmp/holo-commerce-launch.log 2>&1 &
+          pid=$!
+          trap 'kill $pid 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8765/api/health; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8765/api/products > /dev/null
+          kill $pid
+          wait $pid 2>/dev/null || true
+          trap - EXIT
+
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build image
+        run: docker build -t holo-commerce:ci .
+      - name: Validate Compose
+        run: docker compose -f compose.yaml config
+      - name: Compose launch smoke
+        run: |
+          docker compose -f compose.yaml up -d --build
+          trap 'docker compose -f compose.yaml down' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/api/health; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/api/products > /dev/null
+          docker compose -f compose.yaml down
+          trap - EXIT

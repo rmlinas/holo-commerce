@@ -1,0 +1,92 @@
+{
+  "bundle": {
+    "files": [
+      {
+        "bytes": 33688,
+        "path": "static/admin.js"
+      },
+      {
+        "bytes": 32573,
+        "path": "static/store.js"
+      },
+      {
+        "bytes": 15524,
+        "path": "static/styles.css"
+      },
+      {
+        "bytes": 3338,
+        "path": "static/index.html"
+      },
+      {
+        "bytes": 3287,
+        "path": "static/api.js"
+      },
+      {
+        "bytes": 3170,
+        "path": "static/admin.html"
+      },
+      {
+        "bytes": 934,
+        "path": "static/assets/headphones.svg"
+      },
+      {
+        "bytes": 876,
+        "path": "static/assets/mug.svg"
+      },
+      {
+        "bytes": 834,
+        "path": "static/assets/lamp.svg"
+      },
+      {
+        "bytes": 730,
+        "path": "static/assets/band.svg"
+      },
+      {
+        "bytes": 665,
+        "path": "static/assets/stand.svg"
+      },
+      {
+        "bytes": 630,
+        "path": "static/assets/category.svg"
+      },
+      {
+        "bytes": 626,
+        "path": "static/assets/shirt.svg"
+      },
+      {
+        "bytes": 534,
+        "path": "static/assets/product.svg"
+      }
+    ],
+    "total_bytes": 97409
+  },
+  "environment": {
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.41",
+    "python": "3.12.16"
+  },
+  "generated_at": "2026-12-31T14:06:39.609991Z",
+  "limitations": "Single sandbox process and local synthetic data only. This is not a production capacity, multi-writer, network latency, external AI provider, or pgvector benchmark.",
+  "method": "FastAPI TestClient in one process; temporary SQLite/WAL database; three warmups per route; connection PRAGMAs excluded from SQL counts; nearest-rank percentiles",
+  "product_count": 250,
+  "routes": {
+    "keyword_filter_sort": {
+      "mean_ms": 8.205,
+      "p50_ms": 8.091,
+      "p95_ms": 9.017,
+      "requests": 100,
+      "sql_queries_max": 3,
+      "sql_queries_median": 3,
+      "sql_queries_min": 3
+    },
+    "semantic_search": {
+      "mean_ms": 28.291,
+      "p50_ms": 27.569,
+      "p95_ms": 31.362,
+      "requests": 100,
+      "sql_queries_max": 3,
+      "sql_queries_median": 3,
+      "sql_queries_min": 3
+    }
+  },
+  "source_tree_sha256": "f63cf1f2cebaeca37b7e86836f70211eff14175d41695af9cfc51cdcee74d082"
+}

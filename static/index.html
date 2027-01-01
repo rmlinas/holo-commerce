@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HOLO Commerce synthetic self-hosted storefront demo">
+  <title>HOLO Commerce — thoughtful goods</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/api.js"></script>
+  <script defer src="/static/store.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#/" aria-label="HOLO Commerce home">HOLO <span>Commerce</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#/">Shop</a>
+      <a href="#/orders">Orders</a>
+      <a href="#/account">Account</a>
+      <a href="/admin">Merchant</a>
+    </nav>
+    <a class="cart-link" href="#/cart" aria-label="View cart">Cart <span id="cart-count" class="count-badge">0</span></a>
+  </header>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <main id="main" tabindex="-1">
+    <div id="app" class="container"><div class="loading" role="status">Loading the storefront…</div></div>
+  </main>
+  <footer class="site-footer"><div class="container"><strong>HOLO Commerce</strong><p>Self-hosted commerce with synthetic demo data. No real payments or customer records.</p><nav aria-label="Footer navigation"><a href="#/account">Privacy &amp; AI controls</a><a href="/api/docs">API documentation</a></nav></div></footer>
+  <dialog id="auth-dialog" aria-labelledby="auth-title">
+    <div class="dialog-header"><h2 id="auth-title">Sign in</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close sign in">×</button></div>
+    <p class="muted">Use an account to keep your cart and orders isolated.</p>
+    <div class="tabs" role="tablist" aria-label="Account access">
+      <button type="button" id="login-tab" role="tab" aria-selected="true">Sign in</button>
+      <button type="button" id="register-tab" role="tab" aria-selected="false">Create account</button>
+    </div>
+    <form id="login-form" class="stack">
+      <label>Email<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <button class="button primary" type="submit">Sign in</button>
+    </form>
+    <form id="register-form" class="stack" hidden>
+      <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
+      <label>Email<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+      <label>Password <span class="muted">at least 10 characters</span><input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label>
+      <button class="button primary" type="submit">Create buyer account</button>
+    </form>
+    <div id="demo-logins" class="demo-box" hidden>
+      <strong>Isolated demo accounts</strong>
+      <button type="button" class="button secondary" data-demo-buyer>Fill synthetic buyer</button>
+      <small>buyer@holo.test · HoloBuyer!2026</small>
+    </div>
+    <div id="auth-error" class="form-error" role="alert" hidden></div>
+  </dialog>
+</body>
+</html>

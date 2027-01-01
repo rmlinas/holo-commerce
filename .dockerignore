@@ -1,0 +1,12 @@
+.git
+.venv
+.data
+__pycache__
+.pytest_cache
+.ruff_cache
+.mypy_cache
+tests
+playwright-report
+test-results
+.env
+.env.*

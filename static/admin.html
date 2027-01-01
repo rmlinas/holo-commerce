@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HOLO Commerce merchant administration">
+  <title>Merchant · HOLO Commerce</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/api.js"></script>
+  <script defer src="/static/admin.js"></script>
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header admin-header">
+    <a class="brand" href="/admin">HOLO <span>Merchant</span></a>
+    <nav class="main-nav" aria-label="Merchant navigation"><a href="/">View storefront</a><a href="/api/docs">API docs</a></nav>
+    <button id="admin-logout" class="button secondary small" type="button" hidden>Sign out</button>
+  </header>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <main id="main" tabindex="-1" class="container wide">
+    <section id="admin-login" class="auth-card">
+      <p class="eyebrow">Staff access</p><h1>Merchant administration</h1><p class="muted">Roles are enforced by the API. Viewer access is read-only.</p>
+      <form id="admin-login-form" class="stack narrow">
+        <label>Work email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button primary" type="submit">Sign in to merchant</button>
+      </form>
+      <div class="demo-box"><strong>Synthetic demo accounts</strong><div class="button-row"><button type="button" class="button secondary small" data-admin-demo="owner">Owner</button><button type="button" class="button secondary small" data-admin-demo="staff">Staff</button><button type="button" class="button secondary small" data-admin-demo="viewer">Viewer</button></div><small>owner@holo.test · HoloDemo!2026</small></div>
+      <div id="admin-login-error" class="form-error" role="alert" hidden></div>
+    </section>
+    <section id="admin-app" hidden>
+      <div class="admin-titlebar"><div><p class="eyebrow" id="admin-role"></p><h1>Commerce overview</h1></div><span id="admin-user" class="muted"></span></div>
+      <nav id="admin-tabs" class="admin-tabs" aria-label="Administration sections">
+        <button type="button" data-section="dashboard" class="active">Analytics</button>
+        <button type="button" data-section="catalog">Catalog</button>
+        <button type="button" data-section="orders">Orders</button>
+        <button type="button" data-section="import">Import / export</button>
+        <button type="button" data-section="shipping">Shipping</button>
+        <button type="button" data-section="ai">AI approval</button>
+        <button type="button" data-section="staff" data-owner-only>Staff</button>
+        <button type="button" data-section="audit">Audit</button>
+        <button type="button" data-section="telegram">Telegram</button>
+      </nav>
+      <div id="admin-content"><div class="loading" role="status">Loading merchant data…</div></div>
+    </section>
+  </main>
+</body>
+</html>

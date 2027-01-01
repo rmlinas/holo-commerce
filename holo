@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+command="${1:-up}"
+if [[ $# -gt 0 ]]; then shift; fi
+
+ensure_production_venv() {
+  if [[ ! -x .venv/bin/python ]]; then python3 -m venv .venv; fi
+  .venv/bin/pip install --disable-pip-version-check -q -r requirements.lock
+}
+
+ensure_dev_venv() {
+  if [[ ! -x .venv/bin/python ]]; then python3 -m venv .venv; fi
+  .venv/bin/pip install --disable-pip-version-check -q -r requirements-dev.lock
+}
+
+case "$command" in
+  up|dev)
+    ensure_production_venv
+    export HOLO_ENV="${HOLO_ENV:-development}"
+    export HOLO_DEMO_MODE="${HOLO_DEMO_MODE:-true}"
+    export HOLO_DATA_DIR="${HOLO_DATA_DIR:-$PWD/.data}"
+    exec .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port "${PORT:-8000}" "$@"
+    ;;
+  container)
+    docker compose -f compose.yaml up --build "$@"
+    ;;
+  down)
+    docker compose -f compose.yaml down "$@"
+    ;;
+  logs)
+    docker compose -f compose.yaml logs -f "$@"
+    ;;
+  test)
+    ensure_dev_venv
+    .venv/bin/ruff check app tests scripts
+    .venv/bin/ruff format --check app tests scripts
+    .venv/bin/mypy app tests scripts
+    .venv/bin/python -m compileall -q app tests scripts
+    node --check static/api.js
+    node --check static/store.js
+    node --check static/admin.js
+    .venv/bin/python scripts/check_lock.py --installed
+    .venv/bin/python -m pytest "$@"
+    ;;
+  migrate|check|init-owner)
+    ensure_production_venv
+    export HOLO_DATA_DIR="${HOLO_DATA_DIR:-$PWD/.data}"
+    .venv/bin/python -m app.ops "$command" "$@"
+    ;;
+  backup)
+    ensure_production_venv
+    export HOLO_DATA_DIR="${HOLO_DATA_DIR:-$PWD/.data}"
+    destination="${1:-$PWD/.data/backups/holo-$(date -u +%Y%m%dT%H%M%SZ).backup}"
+    .venv/bin/python -m app.ops backup "$destination"
+    ;;
+  restore)
+    ensure_production_venv
+    export HOLO_DATA_DIR="${HOLO_DATA_DIR:-$PWD/.data}"
+    .venv/bin/python -m app.ops restore "$@"
+    ;;
+  benchmark)
+    ensure_dev_venv
+    .venv/bin/python -m scripts.benchmark "$@"
+    ;;
+  screenshots)
+    ensure_dev_venv
+    .venv/bin/python -m scripts.capture_screenshots "$@"
+    ;;
+  *)
+    echo "Usage: ./holo {up|dev|container|down|logs|test|migrate|check|init-owner|backup|restore|benchmark|screenshots}" >&2
+    exit 2
+    ;;
+esac

@@ -1,0 +1,7 @@
+-r requirements.in
+httpx==0.28.0
+pytest==9.0.3
+ruff==0.15.2
+playwright==1.58.0
+pip-audit==2.10.0
+mypy==2.5.0
